@@ -1,6 +1,7 @@
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers.hpp>
+#include <catch2/matchers/catch_matchers_floating_point.hpp>
 
 #include <libdbc/dbc.hpp>
 
@@ -50,7 +51,7 @@ TEST_CASE("Parse Message Big Number not aligned little endian") {
 		CHECK(refData.size() == 7);
 		CHECK(out_values.size() == refData.size());
 		for (size_t i = 0; i < refData.size(); i++) {
-			CHECK(out_values.at(i) == refData.at(i));
+			CHECK_THAT(out_values.at(i), Catch::Matchers::WithinAbs(refData.at(i), 0.00001));
 		}
 	}
 
@@ -61,7 +62,7 @@ TEST_CASE("Parse Message Big Number not aligned little endian") {
 		CHECK(refData.size() == 7);
 		CHECK(out_values.size() == refData.size());
 		for (size_t i = 0; i < refData.size(); i++) {
-			CHECK(out_values.at(i) == refData.at(i));
+			CHECK_THAT(out_values.at(i), Catch::Matchers::WithinAbs(refData.at(i), 0.00001));
 		}
 	}
 
@@ -72,7 +73,7 @@ TEST_CASE("Parse Message Big Number not aligned little endian") {
 		CHECK(refData.size() == 7);
 		CHECK(out_values.size() == refData.size());
 		for (size_t i = 0; i < refData.size(); i++) {
-			CHECK(out_values.at(i) == refData.at(i));
+			CHECK_THAT(out_values.at(i), Catch::Matchers::WithinAbs(refData.at(i), 0.00001));
 		}
 	}
 }

@@ -30,7 +30,7 @@ private:
 
 CATCH_REGISTER_LISTENER(testRunListener)
 
-TEST_CASE("Should parse doubld string locale independently") {
+TEST_CASE("Should parse double string locale independently") {
 	REQUIRE(Catch::Approx(Utils::String::convert_to_double("6.82")) == 6.82);
 }
 
