@@ -51,7 +51,7 @@ TEST_CASE("Parse Message Big Number not aligned little endian") {
 		CHECK(refData.size() == 7);
 		CHECK(out_values.size() == refData.size());
 		for (size_t i = 0; i < refData.size(); i++) {
-			CHECK_THAT(out_values.at(i), Catch::Matchers::WithinAbs(refData.at(i), 0.00001));
+			CHECK(out_values.at(i) == Catch::Approx(refData.at(i)).margin(1e-9));
 		}
 	}
 
@@ -62,7 +62,7 @@ TEST_CASE("Parse Message Big Number not aligned little endian") {
 		CHECK(refData.size() == 7);
 		CHECK(out_values.size() == refData.size());
 		for (size_t i = 0; i < refData.size(); i++) {
-			CHECK_THAT(out_values.at(i), Catch::Matchers::WithinAbs(refData.at(i), 0.00001));
+			CHECK(out_values.at(i) == Catch::Approx(refData.at(i)).margin(1e-9));
 		}
 	}
 
@@ -73,7 +73,7 @@ TEST_CASE("Parse Message Big Number not aligned little endian") {
 		CHECK(refData.size() == 7);
 		CHECK(out_values.size() == refData.size());
 		for (size_t i = 0; i < refData.size(); i++) {
-			CHECK_THAT(out_values.at(i), Catch::Matchers::WithinAbs(refData.at(i), 0.00001));
+			CHECK(out_values.at(i) == Catch::Approx(refData.at(i)).margin(1e-9));
 		}
 	}
 }
